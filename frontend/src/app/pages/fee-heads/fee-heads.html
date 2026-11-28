@@ -1,0 +1,48 @@
+<header class="topbar">
+  <div>
+    <h1>Fee Heads</h1>
+    <p class="muted">Segments used when splitting every receipt</p>
+  </div>
+</header>
+
+<div class="page">
+  @if (message()) {
+    <div class="alert">{{ message() }}</div>
+  }
+
+  <form class="card form" (ngSubmit)="create()">
+    <input class="field" placeholder="Code (e.g. TUITION)" [(ngModel)]="code" name="code" required />
+    <input class="field" placeholder="Name" [(ngModel)]="name" name="name" required />
+    <input class="field" type="number" placeholder="Priority" [(ngModel)]="priority" name="priority" required />
+    <button type="submit" class="btn-primary">Add fee head</button>
+  </form>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (h of feeHeads(); track h.id) {
+            <tr>
+              <td class="strong">{{ h.priority }}</td>
+              <td class="mono">{{ h.code }}</td>
+              <td>{{ h.name }}</td>
+              <td>
+                <span class="badge" [class.badge-green]="h.active" [class.badge-slate]="!h.active">
+                  {{ h.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

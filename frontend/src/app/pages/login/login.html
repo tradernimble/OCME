@@ -1,0 +1,46 @@
+<div class="login-page">
+  <div class="glow"></div>
+  <div class="login-card">
+    <div class="panel">
+      <div class="pill"><span></span> Orissa School of Mining Engineering</div>
+      <h2>Fee collection,<br />split with clarity.</h2>
+      <p>
+        Track SAMS allotments, collect UPI payments, and see tuition, sports, and other heads
+        accumulate in one ledger.
+      </p>
+      <div class="note">
+        Staff portal for cashiers and admins. Students pay via Razorpay UPI; allocations happen
+        automatically by fee-head priority.
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="eyebrow">Welcome back</div>
+      <h1>Login</h1>
+      <p class="muted">Use your institute staff credentials to continue.</p>
+
+      <form (ngSubmit)="submit()">
+        <label>
+          <span>User ID / Email</span>
+          <input class="field" type="email" [(ngModel)]="email" name="email" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input class="field" type="password" [(ngModel)]="password" name="password" required />
+        </label>
+
+        @if (error()) {
+          <div class="alert">{{ error() }}</div>
+        }
+
+        <button class="btn-primary" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Signing in…' : 'Login' }}
+        </button>
+      </form>
+
+      <p class="hint muted">
+        Demo: admin@ocme.local / admin123 · cashier@ocme.local / cashier123
+      </p>
+    </div>
+  </div>
+</div>

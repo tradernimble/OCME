@@ -1,0 +1,75 @@
+.topbar {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+}
+
+.panel {
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.bars {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.bar-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bar-fill.blue {
+  background: var(--blue);
+}
+
+.bar-fill.navy {
+  background: var(--navy);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+}

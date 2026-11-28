@@ -1,0 +1,33 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">OM</div>
+      <div>
+        <div class="brand-title">OCME Fee ERP</div>
+        <div class="brand-sub">Mining Engineering</div>
+      </div>
+    </div>
+
+    <nav>
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="user-name">{{ auth.user()?.name }}</div>
+      <div class="brand-sub">Staff account</div>
+      <button type="button" class="btn-secondary logout" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,83 @@
+.topbar {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.structure {
+  padding: 1.25rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.head h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.head p {
+  margin: 0.25rem 0 0;
+}
+
+.total {
+  text-align: right;
+}
+
+.tiny {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.amount {
+  color: var(--brand);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.lines {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--page);
+  font-size: 0.9rem;
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  grid-column: 1 / -1;
+}

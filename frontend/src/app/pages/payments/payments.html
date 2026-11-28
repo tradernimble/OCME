@@ -1,0 +1,52 @@
+<header class="topbar">
+  <div>
+    <h1>Payments</h1>
+    <p class="muted">UPI / Razorpay receipts and allocations</p>
+  </div>
+</header>
+
+<div class="page">
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Branch</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Split</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of payments(); track p.id) {
+            <tr>
+              <td>
+                <a class="link" [routerLink]="['/students', p.student?.id]">{{ p.student?.name }}</a>
+                <div class="muted small">{{ p.student?.barcode }}</div>
+              </td>
+              <td>{{ p.student?.branch?.name || '—' }}</td>
+              <td class="strong">{{ formatINR(p.amountPaise) }}</td>
+              <td>
+                <span class="badge" [class.badge-green]="p.status === 'success'" [class.badge-amber]="p.status !== 'success'">
+                  {{ p.status }}
+                </span>
+              </td>
+              <td class="small muted">{{ splitLabel(p) }}</td>
+              <td>
+                {{ (p.paidAt || p.createdAt) | date: 'medium' }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty muted">
+                No payments yet. Open a student ledger to collect via UPI.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+.topbar {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+}
+
+.link {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.small {
+  font-size: 0.8rem;
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}

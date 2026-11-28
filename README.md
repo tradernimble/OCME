@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OCME Fee ERP
 
-## Getting Started
+College fee ERP for Orissa School of Mining Engineering:
 
-First, run the development server:
+- Import SAMS-allotted students (CSV)
+- Define fee heads and branch fee structures
+- Collect payments via Razorpay UPI (demo mode without keys)
+- Auto-split each receipt across fee heads by priority
+- Dashboard + accumulated reports (by head / branch) with CSV export
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+| Layer | Tech |
+|-------|------|
+| Frontend | Angular 22 |
+| Backend | NestJS 12 |
+| ORM | TypeORM |
+| DB | SQLite locally (`./data/ocme.sqlite`) or PostgreSQL |
+
+## Prerequisites
+
+- **Node.js ≥ 22.22.3** (Angular 22). This repo includes a portable Node 24 at `.tools/node24` if your system Node is older.
+- On Windows PowerShell, prepend it when needed:
+
+```powershell
+$env:Path = "d:\Projects\Nimble Tech\ocme\.tools\node24;" + $env:Path
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
+npm install
+npm run seed
+npm run start:dev
+```
 
-## Learn More
+API: [http://localhost:3001/api](http://localhost:3001/api)
 
-To learn more about Next.js, take a look at the following resources:
+### Frontend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd frontend
+npm install
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+App: [http://localhost:4200](http://localhost:4200)
 
-## Deploy on Vercel
+## Demo logins
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `admin@ocme.local` / `admin123`
+- `cashier@ocme.local` / `cashier123`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Fee split example
+
+Total ₹5,000 receipt allocates as:
+
+| Head | Amount | Priority |
+|------|--------|----------|
+| Tuition Fees | ₹3,000 | 1 |
+| Development Fees | ₹1,000 | 2 |
+| Sports Community | ₹500 | 3 |
+| Caution Deposit | ₹500 | 4 |
+
+Partial payments fill higher-priority heads first.
+
+## Razorpay
+
+Set real keys in `backend/.env`:
+
+```
+RAZORPAY_KEY_ID=rzp_test_...
+RAZORPAY_KEY_SECRET=...
+RAZORPAY_WEBHOOK_SECRET=...
+```
+
+Webhook: `POST /api/webhooks/razorpay` (`payment.captured`)
+
+Without keys, **Pay via UPI** settles in demo mode so head-wise allocation still works.
+
+## PostgreSQL (optional)
+
+```bash
+docker compose up -d
+```
+
+In `backend/.env`:
+
+```
+DATABASE_URL=postgres://ocme:ocme@localhost:5432/ocme
+```
+
+Then run `npm run seed` again from `backend/`.

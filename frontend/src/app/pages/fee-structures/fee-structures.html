@@ -1,0 +1,38 @@
+<header class="topbar">
+  <div>
+    <h1>Fee Structures</h1>
+    <p class="muted">Branch-wise breakup for Fresh admissions</p>
+  </div>
+</header>
+
+<div class="page">
+  <div class="cards">
+    @for (s of structures(); track s.id) {
+      <div class="card structure">
+        <div class="head">
+          <div>
+            <h3>{{ s.branch?.name }}</h3>
+            <p class="muted">{{ s.academicYear }} · {{ s.admissionType }}</p>
+          </div>
+          <div class="total">
+            <div class="muted tiny">Total</div>
+            <div class="amount">{{ formatINR(total(s)) }}</div>
+          </div>
+        </div>
+        <div class="lines">
+          @for (l of s.lines; track l.feeHeadId) {
+            <div class="line">
+              <span>
+                {{ l.feeHead?.name }}
+                <span class="muted">({{ l.feeHead?.code }})</span>
+              </span>
+              <strong>{{ formatINR(l.amountPaise) }}</strong>
+            </div>
+          }
+        </div>
+      </div>
+    } @empty {
+      <div class="card empty muted">No fee structures yet. Run <code>npm run seed</code> in backend.</div>
+    }
+  </div>
+</div>

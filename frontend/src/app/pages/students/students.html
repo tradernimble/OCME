@@ -1,0 +1,72 @@
+<header class="topbar">
+  <div>
+    <h1>Students</h1>
+    <p class="muted">SAMS allotted students and ledgers</p>
+  </div>
+</header>
+
+<div class="page">
+  <div class="toolbar">
+    <input class="field" placeholder="Search name / barcode" [(ngModel)]="q" />
+    <select class="field" [(ngModel)]="branchId">
+      <option value="">All branches</option>
+      @for (b of branches(); track b.id) {
+        <option [value]="b.id">{{ b.name }}</option>
+      }
+    </select>
+    <button type="button" class="btn-secondary" (click)="load()">Search</button>
+    <button type="button" class="btn-secondary" (click)="showImport.set(!showImport())">Import CSV</button>
+    <button type="button" class="btn-primary" (click)="assignAll()">Assign fees (bulk)</button>
+  </div>
+
+  @if (message()) {
+    <div class="alert">{{ message() }}</div>
+  }
+
+  @if (showImport()) {
+    <div class="card import">
+      <h3>Import allotted students CSV</h3>
+      <p class="muted">
+        Expected columns: barcode, name, branch, father name, gender, dob, category, blood group,
+        address
+      </p>
+      <input class="field" type="file" accept=".csv,text/csv" (change)="onImport($event)" />
+    </div>
+  }
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Barcode</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Status</th>
+            <th>Outstanding</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of students(); track s.id) {
+            <tr>
+              <td class="mono">{{ s.barcode }}</td>
+              <td>
+                <div class="strong">{{ s.name }}</div>
+                <div class="muted small">{{ s.fatherName }}</div>
+              </td>
+              <td>{{ s.branch?.name }}</td>
+              <td><span class="badge badge-slate">{{ s.status }}</span></td>
+              <td class="strong">{{ formatINR(s.outstandingPaise || 0) }}</td>
+              <td><a class="link" [routerLink]="['/students', s.id]">Open ledger</a></td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty muted">No students found. Import a CSV or run the seed script.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ocme
+      POSTGRES_PASSWORD: ocme
+      POSTGRES_DB: ocme
+    ports:
+      - "5432:5432"
+    volumes:
+      - ocme_pg:/var/lib/postgresql/data
+
+volumes:
+  ocme_pg:

@@ -1,0 +1,124 @@
+<header class="topbar">
+  <div>
+    <h1>{{ student()?.name || 'Student ledger' }}</h1>
+    <p class="muted">
+      @if (student()) {
+        {{ student()!.barcode }} · {{ student()!.branch?.name }}
+      } @else {
+        Loading…
+      }
+    </p>
+  </div>
+</header>
+
+<div class="page">
+  @if (message()) {
+    <div class="alert">{{ message() }}</div>
+  }
+
+  <div class="ledger-grid">
+    <div class="card panel">
+      <h2>Collect payment</h2>
+      <p class="muted">
+        Outstanding: <strong>{{ formatINR(outstandingPaise()) }}</strong>
+      </p>
+      <label>
+        <span>Amount (INR)</span>
+        <input class="field" type="number" min="1" step="0.01" [(ngModel)]="amountRupees" />
+      </label>
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="busy() || !outstandingPaise()"
+        (click)="collectPayment()"
+      >
+        Pay via UPI
+      </button>
+      <button type="button" class="btn-secondary" [disabled]="busy()" (click)="assignFees()">
+        (Re)assign fee structure
+      </button>
+      <p class="hint muted">
+        Without real Razorpay keys, payment settles in demo mode and still splits into fee heads.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>Dues by fee head</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Head</th>
+              <th>Priority</th>
+              <th>Due</th>
+              <th>Outstanding</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (d of sortedDues(); track d.id) {
+              <tr>
+                <td>
+                  <div class="strong">{{ d.feeHead?.name }}</div>
+                  <div class="muted small">{{ d.feeHead?.code }}</div>
+                </td>
+                <td>{{ d.feeHead?.priority }}</td>
+                <td>{{ formatINR(d.duePaise) }}</td>
+                <td class="strong">{{ formatINR(d.outstandingPaise) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty muted">No dues yet — assign fee structure first</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <h2>Payment history</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Amount</th>
+            <th>Allocation</th>
+            <th>Paid at</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of payments(); track p.id) {
+            <tr>
+              <td>
+                <span class="badge" [class.badge-green]="p.status === 'success'" [class.badge-amber]="p.status !== 'success'">
+                  {{ p.status }}
+                </span>
+              </td>
+              <td class="strong">{{ formatINR(p.amountPaise) }}</td>
+              <td class="small">
+                @if (p.allocations?.length) {
+                  @for (a of p.allocations; track a.id; let last = $last) {
+                    {{ a.feeHead?.name || 'Head' }} {{ formatINR(a.amountPaise) }}@if (!last) { · }
+                  }
+                } @else {
+                  —
+                }
+              </td>
+              <td>{{ p.paidAt ? (p.paidAt | date: 'medium') : '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty muted">No payments yet</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<header class="topbar">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Fee collections and head-wise accumulation</p>
+  </div>
+</header>
+
+<div class="page">
+  @if (error()) {
+    <div class="alert">{{ error() }}</div>
+  }
+
+  <div class="kpi-grid">
+    <div class="card kpi blue">
+      <p class="kpi-label">Total Students</p>
+      <p class="kpi-value">{{ data()?.kpis?.students ?? '—' }}</p>
+      <p class="kpi-label">{{ data()?.kpis?.allotted ?? 0 }} allotted</p>
+    </div>
+    <div class="card kpi red">
+      <p class="kpi-label">Collected Today</p>
+      <p class="kpi-value">{{ data() ? formatINR(data()!.kpis.collectedTodayPaise) : '—' }}</p>
+    </div>
+    <div class="card kpi orange">
+      <p class="kpi-label">Outstanding Dues</p>
+      <p class="kpi-value">{{ data() ? formatINR(data()!.kpis.outstandingPaise) : '—' }}</p>
+    </div>
+    <div class="card kpi navy">
+      <p class="kpi-label">Total Collected</p>
+      <p class="kpi-value">{{ data() ? formatINR(data()!.kpis.collectedAllPaise) : '—' }}</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Collection by fee head</h2>
+          <p class="muted">How receipts split across tuition, sports, and other heads</p>
+        </div>
+        <a routerLink="/reports" class="link">View reports</a>
+      </div>
+
+      @if ((data()?.byHead?.length ?? 0) === 0) {
+        <div class="empty muted">No successful payments yet</div>
+      } @else {
+        <div class="bars">
+          @for (h of data()!.byHead; track h.name) {
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>{{ h.name }}</span>
+                <strong>{{ formatINR(h.totalPaise) }}</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="(h.totalPaise / maxHead()) * 100"></div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="card panel">
+      <h2>Quick actions</h2>
+      <div class="actions">
+        <a routerLink="/students" class="btn-secondary">Manage students</a>
+        <a routerLink="/students" [queryParams]="{ import: 1 }" class="btn-secondary">Import SAMS CSV</a>
+        <a routerLink="/payments" class="btn-primary">Collect payment</a>
+        <a routerLink="/reports" class="btn-secondary">Accumulated reports</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-head pad">
+      <h2>Recent payments</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Branch</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Paid at</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of data()?.recentPayments ?? []; track p.id) {
+            <tr>
+              <td>
+                <div class="strong">{{ p.studentName }}</div>
+                <div class="muted small">{{ p.barcode }}</div>
+              </td>
+              <td>{{ p.branch || '—' }}</td>
+              <td class="strong">{{ formatINR(p.amountPaise) }}</td>
+              <td><span class="badge badge-slate">{{ p.method || '—' }}</span></td>
+              <td>{{ p.paidAt ? (p.paidAt | date: 'medium') : '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty muted">No payments yet</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
